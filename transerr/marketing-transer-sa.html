@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Informe de Marketing — Transer SA</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      color: #1a1a2e;
+      background: #f4f7fc;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .pagina {
+      max-width: 900px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+      overflow: hidden;
+    }
+
+    /* PORTADA */
+    .portada {
+      background: linear-gradient(135deg, #0d2d5e 0%, #1a5fa8 60%, #2d8ef5 100%);
+      color: white;
+      padding: 60px 50px 50px;
+    }
+    .portada .empresa { font-size: 11px; letter-spacing: 4px; opacity: .7; margin-bottom: 16px; text-transform: uppercase; }
+    .portada h1 { font-size: 32px; font-weight: 900; line-height: 1.2; margin-bottom: 12px; }
+    .portada h1 span { color: #7dc8ff; }
+    .portada .subtitulo { font-size: 14px; opacity: .85; margin-bottom: 30px; }
+    .portada-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 36px; }
+    .portada-chip {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 11px;
+    }
+    .portada-chip strong { display: block; font-size: 13px; margin-bottom: 2px; }
+
+    /* CONTENIDO */
+    .contenido { padding: 44px 50px; }
+
+    /* ÍNDICE */
+    .indice {
+      background: #f0f6ff;
+      border-left: 4px solid #2d8ef5;
+      border-radius: 0 8px 8px 0;
+      padding: 20px 24px;
+      margin-bottom: 40px;
+    }
+    .indice h3 { font-size: 11px; letter-spacing: 3px; color: #1a5fa8; text-transform: uppercase; margin-bottom: 12px; }
+    .indice ol { padding-left: 18px; }
+    .indice li { padding: 3px 0; color: #1a5fa8; font-weight: 600; font-size: 12px; }
+
+    /* SECCIONES */
+    .seccion { margin-bottom: 44px; }
+    .seccion-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e3eeff;
+    }
+    .seccion-num {
+      width: 36px;
+      height: 36px;
+      background: #0d2d5e;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .seccion-header h2 { font-size: 18px; color: #0d2d5e; font-weight: 800; }
+
+    h3 {
+      font-size: 14px;
+      color: #1a5fa8;
+      font-weight: 700;
+      margin: 20px 0 10px;
+    }
+    h4 {
+      font-size: 12px;
+      color: #0d2d5e;
+      font-weight: 700;
+      margin: 14px 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    p { margin-bottom: 10px; color: #333; }
+
+    /* LISTAS */
+    ul, ol { padding-left: 20px; margin-bottom: 12px; }
+    li { margin-bottom: 5px; color: #333; }
+    li strong { color: #0d2d5e; }
+
+    /* HIGHLIGHT BOX */
+    .highlight {
+      background: linear-gradient(135deg, #0d2d5e, #1a5fa8);
+      color: white;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 20px 0;
+    }
+    .highlight h3 { color: #7dc8ff; margin-top: 0; }
+    .highlight li, .highlight p { color: rgba(255,255,255,.9); }
+
+    /* CARDS GRID */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .mini-card {
+      background: #f4f7fc;
+      border-radius: 8px;
+      padding: 14px 16px;
+      border-left: 3px solid #2d8ef5;
+    }
+    .mini-card strong { display: block; color: #0d2d5e; font-size: 12px; margin-bottom: 4px; }
+    .mini-card span { font-size: 11px; color: #556; }
+
+    /* TABLA */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 12px;
+    }
+    th {
+      background: #0d2d5e;
+      color: white;
+      padding: 10px 14px;
+      text-align: left;
+      font-weight: 600;
+    }
+    td {
+      padding: 9px 14px;
+      border-bottom: 1px solid #eef;
+      color: #333;
+    }
+    tr:nth-child(even) td { background: #f8faff; }
+
+    /* TIMELINE */
+    .timeline { margin: 16px 0; }
+    .timeline-item {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .timeline-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #2d8ef5;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .timeline-content strong { color: #0d2d5e; font-size: 13px; display: block; margin-bottom: 4px; }
+    .timeline-content ul { margin-bottom: 0; }
+
+    /* BADGE */
+    .badge {
+      display: inline-block;
+      background: #e3f0ff;
+      color: #1a5fa8;
+      border-radius: 20px;
+      padding: 3px 10px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .badge.rojo { background: #ffe3e3; color: #c0392b; }
+    .badge.verde { background: #e3f9ee; color: #1a7a44; }
+
+    /* ERRORES */
+    .error-item {
+      background: #fff8f0;
+      border-left: 3px solid #e67e22;
+      border-radius: 0 8px 8px 0;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+    }
+    .error-item strong { color: #c0392b; display: block; margin-bottom: 3px; font-size: 12px; }
+    .error-item p { margin: 0; font-size: 12px; }
+
+    /* RESUMEN EJECUTIVO */
+    .resumen {
+      background: linear-gradient(135deg, #0d2d5e, #0a1e38);
+      color: white;
+      border-radius: 10px;
+      padding: 28px 30px;
+      margin-top: 10px;
+    }
+    .resumen h3 { color: #7dc8ff; margin-top: 0; margin-bottom: 16px; font-size: 15px; }
+    .resumen-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .resumen-num {
+      width: 28px;
+      height: 28px;
+      background: #2d8ef5;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+    .resumen-item p { color: rgba(255,255,255,.9); margin: 0; font-size: 12px; line-height: 1.5; }
+    .resumen-item strong { color: white; }
+
+    /* FOOTER */
+    .footer-doc {
+      background: #f4f7fc;
+      border-top: 1px solid #e0e8f5;
+      padding: 18px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: #888;
+    }
+
+    /* PRINT */
+    @media print {
+      body { background: white; font-size: 12px; }
+      .pagina { box-shadow: none; border-radius: 0; margin: 0; max-width: 100%; }
+      .portada { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .highlight { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .resumen { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .seccion-num { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .timeline-dot { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .seccion { page-break-inside: avoid; }
+      h2, h3 { page-break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="pagina">
+
+  <!-- PORTADA -->
+  <div class="portada">
+    <div class="empresa">Transer SA · Rosario, Santa Fe · Argentina</div>
+    <h1>Informe de <span>Marketing</span><br>y Publicidad</h1>
+    <div class="subtitulo">Estrategias, canales de difusión y plan de acción<br>para empresa de transporte de cargas nueva en el corredor Rosario – interior Santa Fe</div>
+    <div class="portada-grid">
+      <div class="portada-chip">
+        <strong>Rubro</strong>
+        Transporte de cargas y encomiendas puerta a puerta
+      </div>
+      <div class="portada-chip">
+        <strong>Ruta operativa</strong>
+        Rosario → Funes → Roldán → Carcarañá → Correa → Cañada de Gómez → Las Parejas → Armstrong
+      </div>
+      <div class="portada-chip">
+        <strong>Estado</strong>
+        Empresa nueva, inicio de operaciones 2026
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENIDO -->
+  <div class="contenido">
+
+    <!-- ÍNDICE -->
+    <div class="indice">
+      <h3>Contenido del informe</h3>
+      <ol>
+        <li>Estrategias de Marketing Digital</li>
+        <li>Canales de Difusión más Efectivos en Argentina</li>
+        <li>Marketing Offline en la Zona</li>
+        <li>Cómo Captar los Primeros Clientes</li>
+        <li>Costos Aproximados de Acciones de Marketing</li>
+        <li>Plan de Acción — Primeros 3 Meses</li>
+        <li>Errores Comunes a Evitar</li>
+        <li>Resumen Ejecutivo — Las 5 Acciones Prioritarias</li>
+      </ol>
+    </div>
+
+    <!-- 1. MARKETING DIGITAL -->
+    <div class="seccion">
+      <div class="seccion-header">
+        <div class="seccion-num">1</div>
+        <h2>Estrategias de Marketing Digital</h2>
+      </div>
+
+      <h3>Google My Business <span class="badge verde">Prioridad Máxima · Costo $0</span></h3>
+      <p>El perfil de Google My Business es lo que aparece en el mapa de Google cuando alguien busca "transporte de cargas Rosario". Una empresa nueva puede aparecer en los primeros 3 resultados del mapa en semanas con un perfil bien optimizado.</p>
+      <div class="cards-grid">
+        <div class="mini-card"><strong>Crear y verificar el perfil</strong><span>En business.google.com con dirección real de Rosario</span></div>
+        <div class="mini-card"><strong>Categorías</strong><span>"Empresa de transporte de carga" + "Servicio de mensajería"</span></div>
+        <div class="mini-card"><strong>Fotos de calidad</strong><span>Vehículos, equipo, entregas. Los perfiles con fotos reciben 35% más clicks</span></div>
+        <div class="mini-card"><strong>Gestión de reseñas</strong><span>Pedir reseña a cada cliente. Es el factor de confianza más importante</span></div>
+      </div>
+
+      <h3>SEO Local — Posicionamiento Orgánico</h3>
+      <p>El sitio web ya está construido. El siguiente paso es optimizarlo para que Google lo encuentre cuando alguien busca desde Rosario o las localidades de la ruta.</p>
+      <h4>Palabras clave prioritarias a incluir en el sitio:</h4>
+      <ul>
+        <li>"transporte de cargas Rosario"</li>
+        <li>"encomiendas puerta a puerta Rosario"</li>
+        <li>"flete Rosario a Cañada de Gómez / Armstrong / Las Parejas" (una por localidad)</li>
+        <li>"envío de paquetes Santa Fe"</li>
+        <li>"transporte de mercadería interior Santa Fe"</li>
+      </ul>
+      <p><strong>Nota:</strong> El SEO tarda entre 3 y 6 meses en dar resultados visibles, por eso hay que empezarlo desde el día uno.</p>
+
+      <h3>Google Ads — Resultados Inmediatos</h3>
+      <p>Mientras el SEO madura, Google Ads genera visibilidad inmediata. Con campañas de búsqueda segmentadas por localidad se aparece en los primeros resultados de Google desde el primer día.</p>
+      <ul>
+        <li>Presupuesto inicial recomendado: <strong>$40.000 – $100.000 ARS/mes</strong></li>
+        <li>Keywords: "flete Rosario a Cañada de Gómez", "transporte encomiendas Rosario precio"</li>
+        <li>Incluir extensiones de llamada directa (click-to-call al WhatsApp)</li>
+      </ul>
+    </div>
+
+    <!-- 2. CANALES DE DIFUSIÓN -->
+    <div class="seccion">
+      <div class="seccion-header">
+        <div class="seccion-num">2</div>
+        <h2>Canales de Difusión más Efectivos en Argentina</h2>
+      </div>
+
+      <h3>Facebook <span class="badge">Canal Principal</span></h3>
+      <p>Sigue siendo la red de mayor penetración para el segmento empresarial PYME en Argentina, especialmente en ciudades intermedias como Cañada de Gómez, Armstrong y Las Parejas.</p>
+      <h4>Grupos locales clave (costo cero, impacto alto):</h4>
+      <ul>
+        <li>"Negocios y Comercios de Rosario"</li>
+        <li>"Compra y Venta Rosario"</li>
+        <li>"Empresas y Emprendedores Santa Fe"</li>
+        <li>"Comerciantes de Cañada de Gómez / Armstrong / Las Parejas"</li>
+        <li>Grupos de vecinos de cada localidad de la ruta</li>
+      </ul>
+      <p><strong>Facebook Ads:</strong> Desde $20.000 ARS/mes, segmentando por zona geográfica y perfil (dueños de negocios, gerentes de compras).</p>
+
+      <h3>WhatsApp Business <span class="badge verde">Prioridad Máxima · Costo $0</span></h3>
+      <p>El canal de comunicación comercial por excelencia en Argentina. El cliente argentino prefiere WhatsApp antes que llamar o enviar un email.</p>
+      <div class="cards-grid">
+        <div class="mini-card"><strong>Número exclusivo de la empresa</strong><span>No usar el celular personal del dueño</span></div>
+        <div class="mini-card"><strong>Mensaje de bienvenida automático</strong><span>Presentación + servicios + zonas que cubre</span></div>
+        <div class="mini-card"><strong>Catálogo de servicios</strong><span>Con descripción, zonas y foto del vehículo</span></div>
+        <div class="mini-card"><strong>Listas de difusión</strong><span>Clientes activos, prospectos, comercios — segmentados</span></div>
+      </div>
+
+      <h3>Instagram</h3>
+      <p>Útil principalmente para <strong>branding y generar confianza</strong>, no para ventas directas. Publicar contenido del detrás de escena: vehículos, equipo, proceso de entrega, recorrido por la ruta. Los Reels tienen el mayor alcance orgánico hoy.</p>
+      <p>Frecuencia recomendada: 3-4 publicaciones semanales en el feed + 1 story diaria.</p>
+
+      <h3>LinkedIn</h3>
+      <p>Canal subestimado por PYMEs argentinas pero altamente relevante para captar <strong>clientes corporativos</strong>: industrias, distribuidoras y empresas del cordón industrial Rosario-San Lorenzo, Parque Industrial Alvear, zonas industriales de Funes y Roldán.</p>
+      <ul>
+        <li>Crear página de empresa en LinkedIn</li>
+        <li>Conectar con gerentes de logística y dueños de empresas del Gran Rosario</li>
+        <li>Publicar contenido de nicho sobre distribución en el interior de Santa Fe</li>
+      </ul>
+    </div>
+
+    <!-- 3. MARKETING OFFLINE -->
+    <div class="seccion">
+      <div class="seccion-header">
+        <div class="seccion-num">3</div>
+        <h2>Marketing Offline en la Zona</h2>
+      </div>
+
+      <h3>Ploteo del Vehículo <span class="badge verde">Prioridad Máxima</span></h3>
+      <p>El camión recorre la ruta todos los días. Es el mejor soporte publicitario disponible: visibilidad en Rosario y en todas las localidades de la ruta sin costo mensual adicional.</p>
+      <p><strong>Incluir:</strong> nombre de la empresa, número de WhatsApp, sitio web y la ruta que cubre. Costo: <strong>$80.000 – $200.000 ARS</strong> (pago único).</p>
+
+      <h3>Zonas Clave para Distribución de Folletería en Rosario</h3>
+      <ul>
+        <li><strong>Parque Industrial de Alvear (San Lorenzo):</strong> Gran concentración de industrias que envían mercadería al interior de Santa Fe</li>
+        <li><strong>Zona industrial Ruta 9 Norte:</strong> Depósitos y distribuidoras</li>
+        <li><strong>Centro comercial de Rosario:</strong> Negocios que reciben o envían mercadería al interior</li>
+        <li><strong>Mercado de Productores de Rosario:</strong> Proveedores que abastecen al interior</li>
+      </ul>
+
+      <h3>Alianzas Estratégicas</h3>
+      <ul>
+        <li><strong>Negocios en localidades de la ruta</strong> como puntos de entrega/retiro para sus clientes de Rosario</li>
+        <li><strong>Vendedores de Mercado Libre de Rosario</strong> que venden a clientes en esas localidades y buscan envío más barato que correo oficial</li>
+        <li><strong>Distribuidoras y mayoristas rosarinos</strong> que abastecen comercios del interior — proponer ser el operador de última milla</li>
+        <li><strong>Tiendas online</strong> (Instagram shops, TiendaNube) con base en Rosario y clientes en la ruta</li>
+      </ul>
+    </div>
+
+    <!-- 4. PRIMEROS CLIENTES -->
+    <div class="seccion">
+      <div class="seccion-header">
+        <div class="seccion-num">4</div>
+        <h2>Cómo Captar los Primeros Clientes</h2>
+      </div>
+
+      <div class="highlight">
+        <h3>El mayor desafío: no tener reputación previa</h3>
+        <p>Toda empresa nueva enfrenta este problema. Las siguientes estrategias están pensadas específicamente para el contexto argentino y el rubro transporte.</p>
+      </div>
+
+      <h3>Estrategia del Círculo Cercano</h3>
+      <p>Los primeros 10 clientes deben ser conocidos, amigos, familiares o contactos profesionales del equipo. Hacer esas entregas de forma <strong>impecable</strong> — puntualidad máxima, comunicación proactiva, cuidado extremo de la mercadería — y pedirles reseña en Google y testimonio escrito.</p>
+
+      <h3>Precio de Lanzamiento</h3>
+      <p>Ofrecer una tarifa especial del <strong>10% al 20% por debajo de la competencia</strong> durante los primeros 60-90 días. Ser explícito: <em>"Somos nuevos y queremos demostrar nuestro servicio."</em> En Argentina, el precio es un factor de decisión fuerte para probar algo nuevo.</p>
+
+      <h3>Primer Envío Bonificado</h3>
+      <p>Para clientes corporativos que dudan, ofrecer el primer envío gratis o al 50%. El costo se amortiza si el cliente se vuelve recurrente.</p>
+
+      <h3>Prueba Social desde el Día Uno</h3>
+      <ul>
+        <li>Foto de cada entrega (con permiso del cliente) publicada en redes</li>
+        <li>Capturas de WhatsApp con opiniones de clientes satisfechos</li>
+        <li>Para el primer cliente corporativo: un mes de prueba bonificado a cambio de reseña de Google al finalizar</li>
+      </ul>
+    </div>
+
+    <!-- 5. COSTOS -->
+    <div class="seccion">
+      <div class="seccion-header">
+        <div class="seccion-num">5</div>
+        <h2>Costos Aproximados de Acciones de Marketing</h2>
+      </div>
+
+      <p style="margin-bottom:14px; font-size:11px; color:#888;">Precios orientativos en ARS — mayo 2026. El contexto inflacionario argentino hace que los valores en USD sean más estables como referencia.</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Acción</th>
+            <th>Costo ARS (aprox.)</th>
+            <th>Costo USD (aprox.)</th>
+            <th>Frecuencia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Google My Business</td><td>$0</td><td>$0</td><td>Setup único + mantenimiento semanal</td></tr>
+          <tr><td>WhatsApp Business</td><td>$0</td><td>$0</td><td>Setup único</td></tr>
+          <tr><td>SEO (optimización del sitio existente)</td><td>$50.000 – $150.000</td><td>USD 40 – 120</td><td>Setup único</td></tr>
+          <tr><td>SEO continuo (freelance)</td><td>$80.000 – $200.000/mes</td><td>USD 65 – 160/mes</td><td>Mensual</td></tr>
+          <tr><td>Google Ads</td><td>$40.000 – $100.000/mes</td><td>USD 32 – 80/mes</td><td>Mensual</td></tr>
+          <tr><td>Facebook / Instagram Ads</td><td>$20.000 – $80.000/mes</td><td>USD 16 – 65/mes</td><td>Mensual</td></tr>
+          <tr><td>500 flyers A5 (impresión)</td><td>$40.000 – $80.000</td><td>USD 32 – 65</td><td>Por tirada</td></tr>
+          <tr><td>500 tarjetas personales</td><td>$15.000 – $30.000</td><td>USD 12 – 24</td><td>Por tirada</td></tr>
+          <tr><td>Ploteo del vehículo</td><td>$80.000 – $200.000</td><td>USD 65 – 160</td><td>Pago único</td></tr>
+          <tr><td>Community manager (freelance)</td><td>$80.000 – $180.000/mes</td><td>USD 65 – 145/mes</td><td>Mensual</td></tr>
+        </tbody>
+      </table>
+
+      <div class="highlight" style="margin-top:20px;">
+        <h3>Presupuesto total estimado — Primeros 3 meses</h3>
+        <ul>
+          <li><strong>Inversión inicial</strong> (diseño + material + ploteo + SEO setup): $350.000 – $600.000 ARS</li>
+          <li><strong>Publicidad digital mensual</strong> (Google + Meta Ads): $80.000 – $180.000 ARS/mes</li>
+          <li><strong>Total 3 meses:</strong> $600.000 – $1.200.000 ARS (aprox. USD 480 – 960)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 6. PLAN DE ACCIÓN -->
+    <div class="seccion">
+      <div class="seccion-header">
+        <div class="seccion-num">6</div>
+        <h2>Plan de Acción — Primeros 3 Meses</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot">M1</div>
+          <div class="timeline-content">
+            <strong>Mes 1 — Cimientos digitales y primeros contactos</strong>
+            <ul>
+              <li>Crear y verificar perfil de Google My Business completo</li>
+              <li>Configurar WhatsApp Business con número exclusivo y mensajes automáticos</li>
+              <li>Crear páginas de Facebook e Instagram para la empresa</li>
+              <li>Plotear el vehículo con datos de contacto visibles</li>
+              <li>Imprimir flyers y tarjetas personales</li>
+              <li>Presentarse en grupos de Facebook locales y de la ruta</li>
+              <li>Activar Google Ads con presupuesto inicial bajo</li>
+              <li>Contactar los primeros 10 clientes del círculo cercano</li>
+              <li>Dar de alta en Páginas Amarillas Argentina, Guía Oleo y directorios locales</li>
+              <li>Pedir reseña en Google a cada cliente atendido</li>
+            </ul>
+            <p style="margin-top:8px;"><strong>KPI del Mes 1:</strong> 5 clientes activos · Perfil GMB verificado · 3+ reseñas · 100 seguidores en redes</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">M2</div>
+          <div class="timeline-content">
+            <strong>Mes 2 — Generación de demanda y alianzas</strong>
+            <ul>
+              <li>Visitar en persona 20 empresas y comercios target en Rosario</li>
+              <li>Proponer alianzas de punto de entrega a 5 negocios en localidades de la ruta</li>
+              <li>Contactar 10 vendedores activos de Mercado Libre en Rosario</li>
+              <li>Activar Facebook/Instagram Ads ($30.000–$50.000 ARS/mes)</li>
+              <li>Distribuir folletería en zonas industriales de Rosario</li>
+              <li>Publicar primer caso de éxito/testimonio en todas las redes</li>
+              <li>Crear perfil en LinkedIn y conectar con responsables de logística</li>
+            </ul>
+            <p style="margin-top:8px;"><strong>KPI del Mes 2:</strong> 15–20 clientes activos · 2 alianzas cerradas · 300 seguidores · 10 reseñas de Google</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-dot">M3</div>
+          <div class="timeline-content">
+            <strong>Mes 3 — Consolidación y escala</strong>
+            <ul>
+              <li>Evaluar qué canal genera más clientes y escalar presupuesto ahí</li>
+              <li>Lanzar programa de referidos (descuento por recomendar nuevos clientes)</li>
+              <li>Publicar artículo de blog en el sitio web (SEO de contenido)</li>
+              <li>Participar en evento o feria local (cámara empresarial, feria de emprendedores)</li>
+              <li>Buscar nota de prensa en medios locales (La Capital, InfoRosario, El Ciudadano)</li>
+              <li>Revisar métricas: clientes por canal, costo de adquisición, ticket promedio</li>
+            </ul>
+            <p style="margin-top:8px;"><strong>KPI del Mes 3:</strong> 30+ clientes activos · 1 cliente corporativo · 20+ reseñas · Top 3 en Google Maps para 2 keywords locales</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. ERRORES -->
+    <div class="seccion">
+      <div class="seccion-header">
+        <div class="seccion-num">7</div>
+        <h2>Errores Comunes a Evitar</h2>
+      </div>
+
+      <div class="error-item">
+        <strong>Error 1 — Querer estar en todos los canales a la vez</strong>
+        <p>Mejor 3 canales bien ejecutados que 7 a medias. Prioridad inicial: GMB + WhatsApp Business + Facebook/grupos locales.</p>
+      </div>
+      <div class="error-item">
+        <strong>Error 2 — No pedir reseñas activamente</strong>
+        <p>En Argentina los clientes satisfechos rara vez dejan reseñas solos. Pedirlo por WhatsApp después de cada entrega genera alta tasa de conversión.</p>
+      </div>
+      <div class="error-item">
+        <strong>Error 3 — Publicar solo publicidad en redes sociales</strong>
+        <p>Las personas siguen cuentas que les aportan valor. Mostrar el detrás de escena, el equipo, el proceso: eso construye confianza y comunidad.</p>
+      </div>
+      <div class="error-item">
+        <strong>Error 4 — Usar el celular personal como contacto de la empresa</strong>
+        <p>WhatsApp Business con número exclusivo desde el día uno. Mezclar lo personal con lo empresarial genera caos a medida que crece el negocio.</p>
+      </div>
+      <div class="error-item">
+        <strong>Error 5 — Ignorar el SEO porque "tarda mucho"</strong>
+        <p>Precisamente por eso hay que empezarlo desde el mes 1. Las empresas que no lo hacen llegan al mes 6 sin ese activo construido.</p>
+      </div>
+      <div class="error-item">
+        <strong>Error 6 — No tener precios ni información básica visibles</strong>
+        <p>Si el cliente tiene que preguntar precio para obtener datos básicos, una parte importante abandona. Tarifas orientativas y zonas cubiertas deben ser visibles en el sitio y redes.</p>
+      </div>
+      <div class="error-item">
+        <strong>Error 7 — Descuidar las localidades del interior de la ruta</strong>
+        <p>Muchos clientes están en Cañada de Gómez, Armstrong y Las Parejas. Hacer presencia en ambos extremos de la ruta duplica el mercado potencial.</p>
+      </div>
+      <div class="error-item">
+        <strong>Error 8 — No tener proceso de respuesta rápida</strong>
+        <p>En Argentina la expectativa de respuesta por WhatsApp es en menos de 2 horas. Sin un proceso claro de quién responde y cuándo, se pierden prospectos a la competencia.</p>
+      </div>
+      <div class="error-item">
+        <strong>Error 9 — Competir únicamente por precio</strong>
+        <p>Siempre habrá alguien dispuesto a cobrar menos. El diferencial real está en puntualidad, comunicación proactiva y cuidado de la mercadería.</p>
+      </div>
+      <div class="error-item">
+        <strong>Error 10 — No medir de dónde viene cada cliente</strong>
+        <p>Sin datos no hay forma de saber qué funciona. Llevar registro simple desde el mes 1: canal de origen, costo de adquisición, facturación promedio por cliente.</p>
+      </div>
+    </div>
+
+    <!-- 8. RESUMEN EJECUTIVO -->
+    <div class="seccion">
+      <div class="seccion-header">
+        <div class="seccion-num">8</div>
+        <h2>Resumen Ejecutivo — Las 5 Acciones Prioritarias</h2>
+      </div>
+      <p>Si solo se pudiera hacer una cosa por semana al inicio, en este orden:</p>
+      <div class="resumen">
+        <h3>Hacer estas 5 cosas bien genera los primeros clientes sin gran inversión</h3>
+        <div class="resumen-item">
+          <div class="resumen-num">1</div>
+          <p><strong>Google My Business verificado y completo</strong> — impacto inmediato, costo cero. Es la acción de mayor ROI disponible.</p>
+        </div>
+        <div class="resumen-item">
+          <div class="resumen-num">2</div>
+          <p><strong>WhatsApp Business configurado</strong> con número exclusivo, mensaje automático de bienvenida y catálogo de servicios.</p>
+        </div>
+        <div class="resumen-item">
+          <div class="resumen-num">3</div>
+          <p><strong>Ploteo del vehículo</strong> con nombre, WhatsApp y sitio web. Publicidad en movimiento por toda la ruta todos los días.</p>
+        </div>
+        <div class="resumen-item">
+          <div class="resumen-num">4</div>
+          <p><strong>Presencia activa en grupos de Facebook</strong> de Rosario y de cada localidad de la ruta. Presentarse, responder consultas, ofrecer valor antes de vender.</p>
+        </div>
+        <div class="resumen-item">
+          <div class="resumen-num">5</div>
+          <p><strong>Pedir reseña en Google</strong> a cada cliente desde la primera entrega. Las reseñas son el activo de reputación digital más valioso para una empresa nueva.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- fin contenido -->
+
+  <!-- FOOTER -->
+  <div class="footer-doc">
+    <span>Transer SA · Informe de Marketing y Publicidad · 2026</span>
+    <span>Rosario → Funes · Roldán · San Jerónimo Sud · Carcarañá · Correa · Cañada de Gómez · Las Parejas · Armstrong</span>
+  </div>
+
+</div><!-- fin pagina -->
+
+</body>
+</html>
